@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation Auberge de l'Ill - Famille Bagnard</title>
+    <style>
+        /* --- POLICES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
+
+        :root {
+            --gold: #C5A059;
+            --text-main: #2c2c2c;
+            --text-light: #555555;
+            --bg-paper: #fffefb;
+            --bg-body: #e6e6e6;
+        }
+
+        /* --- GLOBAL --- */
+        body {
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- CONTENEUR --- */
+        .card-container {
+            background-color: var(--bg-paper);
+            width: 100%;
+            max-width: 700px;
+            margin: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cadres */
+        .frame-border { border: 1px solid var(--gold); padding: 5px; box-sizing: border-box; }
+        .frame-content {
+            border: 2px solid var(--gold);
+            padding: 40px 30px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Déco */
+        .deco-corner {
+            position: absolute; color: var(--gold); font-size: 20px;
+            background: var(--bg-paper); padding: 0 10px;
+            left: 50%; transform: translateX(-50%); line-height: 1;
+        }
+        .deco-top { top: -10px; }
+        .deco-bottom { bottom: -10px; }
+
+        /* Typo */
+        h1 { font-size: 2.8rem; color: var(--gold); margin: 0; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
+        .subtitle { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: #888; margin-top: 8px; }
+        
+        .recipient-box { margin: 25px 0; }
+        .recipient-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; }
+        .personal-msg { font-style: italic; font-size: 1.1rem; color: var(--text-light); }
+
+        .menu-title { font-size: 1.8rem; color: var(--gold); font-weight: 600; border-bottom: 1px solid #eee; display: inline-block; padding-bottom: 5px; margin-bottom: 5px; }
+        .menu-info { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; text-transform: uppercase; color: #999; margin-bottom: 20px; }
+
+        /* Plats */
+        .course-block { margin-bottom: 5px; width: 100%; }
+        .dish { font-size: 1.15rem; line-height: 1.2; margin: 4px 0; }
+        .dish.desc { font-size: 1rem; color: var(--text-light); }
+        .separator-or { font-style: italic; color: #ccc; font-size: 0.85rem; margin: 2px 0; }
+        .service-divider { height: 1px; width: 40px; background-color: var(--gold); margin: 12px auto; opacity: 0.5; }
+
+        footer { margin-top: 25px; border-top: 1px dotted var(--gold); padding-top: 15px; width: 100%; }
+        .signature { font-size: 1.3rem; color: var(--gold); font-weight: 600; margin-bottom: 5px; }
+        .fine-print { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+
+        .print-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background-color: var(--text-main); color: white;
+            padding: 12px 24px; border-radius: 50px;
+            font-family: 'Montserrat', sans-serif; font-size: 14px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s; z-index: 999;
+        }
+        .print-btn:hover { background-color: var(--gold); }
+
+        /* --- MOBILE --- */
+        @media screen and (max-width: 480px) {
+            .card-container { margin: 0; box-shadow: none; max-width: 100%; }
+            .frame-border, .frame-content { border: none; padding: 20px 10px; }
+            .deco-corner, .print-btn { display: none; }
+        }
+
+        /* --- IMPRESSION (CORRECTIF PAGE UNIQUE) --- */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0; /* Marge zéro pour laisser le body gérer */
+            }
+
+            body {
+                background: white;
+                height: 100vh;
+                width: 100vw;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start; /* Aligner en haut */
+                overflow: hidden; /* Empêche tout débordement */
+            }
+
+            .card-container {
+                width: 210mm;
+                height: 297mm; /* Hauteur exacte A4 */
+                margin: 0 !important;
+                padding: 10mm !important; /* Marges de sécurité physiques */
+                box-shadow: none !important;
+                /* --- LE SECRET : SCALE --- */
+                transform: scale(0.85); /* On réduit à 85% pour être SÛR que ça rentre */
+                transform-origin: top center;
+            }
+
+            .frame-border {
+                border: 1px solid var(--gold) !important;
+                height: 100% !important;
+                display: block !important;
+            }
+
+            .frame-content {
+                border: 2px solid var(--gold) !important;
+                height: 96% !important; /* Un peu moins que 100% pour la bordure */
+                padding: 10px 20px !important; /* Padding réduit */
+                justify-content: center !important;
+            }
+
+            /* Réduction des espaces verticaux uniquement à l'impression */
+            h1 { font-size: 2.2rem !important; margin-bottom: 5px !important; }
+            .recipient-box { margin: 10px 0 !important; }
+            .menu-info { margin-bottom: 10px !important; }
+            .service-divider { margin: 5px auto !important; }
+            footer { margin-top: 15px !important; padding-top: 10px !important; }
+            
+            .print-btn { display: none !important; }
+            .deco-corner { background: white !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="frame-border">
+            <div class="frame-content">
+                
+                <div class="deco-corner deco-top">✦</div>
+
+                <header>
+                    <h1>Bon Cadeau</h1>
+                    <div class="subtitle">Auberge de l'Ill — Illhaeusern</div>
+                </header>
+
+                <div class="recipient-box">
+                    <div class="recipient-name">Pour la Famille Bagnard</div>
+                    <div class="personal-msg">
+                        "Un moment d'exception à partager ensemble.<br>
+                        Profitons de l'excellence de la maison Haeberlin."
+                    </div>
+                </div>
+
+                <div style="width: 100%;">
+                    <div class="menu-title">Menu Tradition</div>
+                    <div class="menu-info">Servi uniquement au déjeuner</div>
+
+                    <div class="course-block">
+                        <div class="dish desc">La terrine de foie gras d'oie servie à la cuillère,<br>confit aux fruits de saison et Langhopf toasté</div>
+                        <div class="separator-or">~ ou ~</div>
+                        <div class="dish">Le homard breton au sarrasin et citron noir</div>
+                    </div>
+
+                    <div class="service-divider"></div>
+
+                    <div class="course-block">
+                        <div class="dish">Le saumon soufflé "Auberge de l'Ill"</div>
+                        <div class="separator-or">~ ou ~</div>
+                        <div class="dish desc">Le filet de bar, quenelles de potimaron,<br>carotte glacée et sauce parfumée au genièvre</div>
+                    </div>
+
+                    <div class="service-divider"></div>
+
+                    <div class="course-block">
+                        <div class="dish desc">Le tournedos de pigeon "Miéral" au chou,<br>foie d'oie et truffe</div>
+                        <div class="separator-or">~ ou ~</div>
+                        <div class="dish desc">Le filet mignon de veau (France ou UE),<br>pain perdu aux champignons sauvages</div>
+                    </div>
+
+                    <div class="service-divider"></div>
+
+                    <div class="course-block">
+                        <div class="dish desc">Notre chocolat grand cru Bélize et Pérou,<br>sorbet mucilage et cacahuètes</div>
+                        <div class="separator-or">~ ou ~</div>
+                        <div class="dish desc">La torche aux marrons aux parfums de noisette,<br>clémentine et églantine</div>
+                    </div>
+
+                    <div style="font-size: 0.8rem; margin-top: 10px; font-style: italic; color:#777;">
+                        Les petits fours et chocolats
+                    </div>
+                </div>
+
+                <footer>
+                    <div class="signature">
+                        Avec toute mon affection,<br>
+                        <span style="font-size:0.6em; color:#ccc; font-weight:normal; font-family:'Montserrat', sans-serif;">Antoine</span>
+                    </div>
+                    <div class="fine-print">
+                        Valable pour 4 personnes • Hors boissons • Sur réservation
+                    </div>
+                </footer>
+
+                <div class="deco-corner deco-bottom">✦</div>
+            </div>
+        </div>
+    </div>
+
+    <div onclick="window.print()" class="print-btn">🖨️ Imprimer</div>
+
+</body>
+</html>
